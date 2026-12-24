@@ -1,4 +1,4 @@
-var puppeteer = require('puppeteer'),
+/* var puppeteer = require('puppeteer'),
 	fs = require('fs'),
 	sharp = require('sharp');
 
@@ -43,4 +43,4 @@ fs.readFile('../../data/zetetique/variations/fr-fr/resources.json', 'utf-8', fun
 				console.log('done');
 			});
 	}());
-});
+}); */

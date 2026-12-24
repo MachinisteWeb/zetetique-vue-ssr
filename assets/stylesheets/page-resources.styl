@@ -112,11 +112,11 @@
 						&:hover
 							width 30%
 							
+					& ^[0..1]--lespritcritique
+					& ^[0..1]--vitefait
 					& ^[0..1]--hygienementale
 					& ^[0..1]--methodez
 					& ^[0..1]--minutesapiens
-					& ^[0..1]--vitefait
-					& ^[0..1]--instantsceptique
 						width 19%
 
 						&:hover
@@ -137,9 +137,9 @@
 						&:hover
 							width 60%
 							
+		&--lespritcritique
 		&--hygienementale
 		&--minutesapiens
-		&--instantsceptique
 		&--medifact
 		&--philosophiesciences
 		&--brain
@@ -166,7 +166,15 @@
 		&--word
 			&--image
 				background-image url('../media/images/others.jpg')
-				
+
+		&--lespritcritique
+			&--image
+				background-image url('../media/images/l-esprit-critique.jpg')
+
+		&--vitefait
+			&--image
+				background-image url('../media/images/vite-fait.jpg')
+					
 		&--hygienementale
 			&--image
 				background-image url('../media/images/hygiene-mentale.jpg')
@@ -179,14 +187,6 @@
 			&--image
 				background-image url('../media/images/minute-sapiens.jpg')
 
-		&--vitefait
-			&--image
-				background-image url('../media/images/vite-fait.jpg')
-
-		&--instantsceptique
-			&--image
-				background-image url('../media/images/esprit-critique.jpg')
-				
 		&--scienceclic
 			&--image
 				background-image url('../media/images/science-clic.jpg')
@@ -211,11 +211,11 @@
 		&--brain
 		&--speak
 		&--word
+		&--lespritcritique
+		&--vitefait
 		&--hygienementale
 		&--methodez
 		&--minutesapiens
-		&--vitefait
-		&--instantsceptique
 		&--scienceclic
 		&--medifact
 		&--risquealpha
@@ -255,11 +255,11 @@
 			@media (min-width 1024px)
 				width 25%
 
+		&--lespritcritique
+		&--vitefait
 		&--hygienementale
 		&--methodez
 		&--minutesapiens
-		&--vitefait
-		&--instantsceptique
 			@media (min-width 1024px)
 				width 20%
 				
@@ -348,8 +348,8 @@
 			&.as-vitefait
 				background-image url('../media/images/vite-fait.jpg')
 
-			&.as-instantsceptique
-				background-image url('../media/images/esprit-critique.jpg')
+			&.as-lespritcritique
+				background-image url('../media/images/l-esprit-critique.jpg')
 
 			&.as-scienceclic
 				background-image url('../media/images/science-clic.jpg')
@@ -370,7 +370,7 @@
 			&.as-methodez
 			&.as-minutesapiens
 			&.as-vitefait
-			&.as-instantsceptique
+			&.as-lespritcritique
 			&.as-scienceclic
 			&.as-medifact
 			&.as-risquealpha
@@ -382,7 +382,7 @@
 			&.as-hygienementale
 			&.as-minutesapiens
 			&.as-vitefait
-			&.as-instantsceptique
+			&.as-lespritcritique
 			&.as-scienceclic
 			&.as-risquealpha
 			&.as-zetetiqueautodefense

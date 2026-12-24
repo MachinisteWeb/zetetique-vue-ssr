@@ -116,24 +116,24 @@ module.exports = function () {
 					var entry = {};
 					if (index < options.limit) {
 						entry = {
-							title: options.targetEachTitle ? options.targetEachTitle(nodeItem) : nodeItem.getElementsByTagName('title')[0].innerHTML
+							title: options.targetEachTitle ? options.targetEachTitle(nodeItem) : (nodeItem.getElementsByTagName('title')[0] ? nodeItem.getElementsByTagName('title')[0].innerHTML
 								.replace(/&amp;/g, '&')
-								.replace(/&nbsp;/g, ' '),
-							description: options.targetEachDescription ? options.targetEachDescription(nodeItem) : nodeItem.getElementsByTagName('description')[0].innerHTML
+								.replace(/&nbsp;/g, ' ') : ''),
+							description: options.targetEachDescription ? options.targetEachDescription(nodeItem) : (nodeItem.getElementsByTagName('description')[0] ? nodeItem.getElementsByTagName('description')[0].innerHTML
 								.replace(/<!--\[CDATA\[<p-->/g, '<p>')
-								.replace(/\n]]&gt;/g, ''),
+								.replace(/\n]]&gt;/g, '') : ''),
 							website: options.website,
 							name: options.name,
 							image: options.targetEachImage ? options.targetEachImage(nodeItem) : '',
 							category: options.targetEachCategory ? options.targetEachCategory(nodeItem) : selfEachCategory(nodeItem)
 								.replace(/<!--\[CDATA\[([-_ A-Za-z\u00C0-\u017F]+)\]\]-->/g, '$1'),
 							publish: {
-								date: options.targetEachDate ? options.targetEachDate(nodeItem) : new Date(nodeItem.getElementsByTagName('pubdate')[0].innerHTML)
+								date: options.targetEachDate ? options.targetEachDate(nodeItem) : (nodeItem.getElementsByTagName('pubdate')[0] ? new Date(nodeItem.getElementsByTagName('pubdate')[0].innerHTML) : new Date())
 							},
 							links: {
-								link: options.targetEachLink ? options.targetEachLink(nodeItem) : nodeItem.getElementsByTagName('comments')[0].innerHTML
+								link: options.targetEachLink ? options.targetEachLink(nodeItem) : (nodeItem.getElementsByTagName('comments')[0] ? nodeItem.getElementsByTagName('comments')[0].innerHTML
 									.replace(/#comments/g, '')
-									.replace(/#respond/g, ''),
+									.replace(/#respond/g, '') : ''),
 								website: options.websiteUrl
 							},
 							comments: {
@@ -207,10 +207,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -251,10 +251,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -295,10 +295,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -339,10 +339,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -383,10 +383,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -427,10 +427,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -471,10 +471,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -515,10 +515,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -559,10 +559,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -603,10 +603,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -647,10 +647,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -691,10 +691,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -735,10 +735,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -779,10 +779,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -823,10 +823,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -867,10 +867,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -911,10 +911,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -955,10 +955,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -999,10 +999,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1043,10 +1043,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1087,10 +1087,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1131,10 +1131,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1175,10 +1175,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1219,10 +1219,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1263,10 +1263,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1307,10 +1307,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1351,10 +1351,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1395,10 +1395,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1439,10 +1439,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1483,10 +1483,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1527,10 +1527,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1571,10 +1571,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1615,10 +1615,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1659,10 +1659,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1703,10 +1703,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1747,10 +1747,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1791,10 +1791,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1835,10 +1835,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1879,10 +1879,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1923,10 +1923,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -1967,10 +1967,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -2011,10 +2011,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -2055,10 +2055,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {
@@ -2099,10 +2099,10 @@ module.exports = function () {
 				return globalDom.window.document.getElementsByTagName('entry');
 			},
 			targetEachDate: function (node) {
-				return new Date(node.getElementsByTagName('published')[0].innerHTML);
+				return new Date((node.getElementsByTagName('published')[0] ? node.getElementsByTagName('published')[0].innerHTML : ''));
 			},
 			targetEachDescription: function (node) {
-				var content = node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM;
+				var content = (node.getElementsByTagName('media:description')[0] ? node.getElementsByTagName('media:description')[0].innerHTML.split(/\r|\n/g)[0] || node.getElementsByTagName('media:description')[0].innerHTM : '');
 				return content;
 			},
 			targetEachLink: function (node) {

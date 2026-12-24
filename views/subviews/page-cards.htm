@@ -23,7 +23,7 @@
 									:global="global" /></h2>
 							<div class="page-cards--content--cards--item--detail"
 								@click="goTo(card.slug)">
-								<img :src="miniImage(card.image)" width="250" :height="card.height" :title="card.title" :style="{ width: '250px', height: card.height + 'px' }">
+								<img :src="miniImage(card.image)" width="250" :height="card.height" :title="card.title" :style="card.style ? card.style : { width: '250px', height: card.height + 'px' }">
 							</div>
 							<div class="page-cards--content--cards--item--inner">
 								<p class="page-cards--content--cards--description"

@@ -4,11 +4,11 @@ module.exports = (function () {
 		lang = NA.webconfig.languageCode;
 
 	return {
-		"/socket.io/socket.io.js": "node_modules/socket.io-client/dist/socket.io.js",
+		"/socket.io/socket.io.js": "node_modules/socket.io/client-dist/socket.io.js",
 		"/javascripts/vendors/underscore.js": "node_modules/underscore/underscore.js",
 		"/javascripts/vendors/jshashes.js": "node_modules/jshashes/hashes.min.js",
 		"/javascripts/vendors/velocity.js": "node_modules/velocity-animate/velocity.js",
-		"/javascripts/vendors/ckeditor/": "node_modules/ckeditor/",
+		"/javascripts/vendors/ckeditor/": "node_modules/ckeditor4/",
 		"/javascripts/vendors/vue.js": "node_modules/vue/dist/vue.js",
 		"/javascripts/vendors/vue.router.js": "node_modules/vue-router/dist/vue-router.js",
 		"/views-models": {

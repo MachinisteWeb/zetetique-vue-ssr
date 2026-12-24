@@ -6,10 +6,10 @@
 	"socketServerOptions": {
 		"transports": ["polling"]
 	},
-	"httpSecure": true,
+	"httpSecure": false,
 	"httpPort": 7776,
-	"urlPort": 443,
-	"urlHostname": "www.zetetique.local",
+	"urlPort": 7776,
+	"urlHostname": "localhost",
 	"languageCode": "fr-fr",
 	"variation": "common.json",
 	"controller": "common.js",

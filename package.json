@@ -4,7 +4,7 @@
   "description": "Site web de la pensée critique",
   "main": "server.js",
   "scripts": {
-    "start": "node www.coup-critique.com.na"
+    "start": "node www.zetetique.wiki.na"
   },
   "repository": {
     "type": "git",
@@ -30,23 +30,27 @@
     "url": "https://github.com/MachinisteWeb/zetetique-vue-ssr/issues"
   },
   "dependencies": {
-    "redis": "^3.1.2",
-    "ckeditor": "4.11.x",
+    "ckeditor4": "4.25.2",
     "connect-redis": "^6.0.0",
     "jquery": "^3.6.0",
     "jshashes": "1.0.x",
-    "node-atlas": "^2.0.8",
-    "nodemailer": "^6.1.1",
-    "socket.io": "^2.4.1",
+    "node-atlas": "file:../node-atlas/node-atlas-3.0.0-beta.5.tgz",
+    "nodemailer": "10.6.1",
+    "redis": "^3.1.2",
+    "socket.io": "4.8.4",
     "underscore": "^1.13.1",
     "velocity-animate": "1.5.x",
-    "vue": "2.6.x",
+    "vue": "^2.6.14",
     "vue-router": "2.7.x",
     "vue-server-renderer": "^2.6.14"
   },
-  "devDependencies": {
-    "puppeteer": "1.18.1",
-    "sharp": "0.22.1"
+  "overrides": {
+    "stylus": {
+      "glob": "14.0.6"
+    },
+    "vue-server-renderer": {
+      "serialize-javascript": "7.1.4"
+    }
   },
   "files": [
     "assets/*",
@@ -70,6 +74,6 @@
   ],
   "homepage": "https://github.com/MachinisteWeb/zetetique-vue-ssr#readme",
   "engines": {
-    "node": ">=4.0.0"
+    "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
   }
 }
