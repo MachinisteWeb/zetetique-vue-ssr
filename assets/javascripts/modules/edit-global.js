@@ -16,14 +16,14 @@ module.exports = function () {
 				// variation `body` part update.
 				for (i in json.body) {
 					if (json.body.hasOwnProperty(i)) {
-						Vue.set(vmComponent.specific, i, json.body[i]);
+						vmComponent.specific[i] = json.body[i];
 					}
 				}
 
 				// variation `meta` part update.
 				for (j in json.meta) {
 					if (json.meta.hasOwnProperty(j)) {
-						Vue.set(vmComponent.meta, j, json.meta[j]);
+						vmComponent.meta[j] = json.meta[j];
 					}
 				}
 
@@ -53,14 +53,14 @@ module.exports = function () {
 					// variation `body` part update.
 					for (i in body) {
 						if (body.hasOwnProperty(i)) {
-							Vue.set(currentBody, i, body[i]);
+							currentBody[i] = body[i];
 						}
 					}
 
 					// variation `meta` part update.
 					for (j in meta) {
 						if (meta.hasOwnProperty(j)) {
-							Vue.set(currentMeta, j, meta[j]);
+							currentMeta[j] = meta[j];
 						}
 					}
 

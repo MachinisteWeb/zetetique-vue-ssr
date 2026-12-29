@@ -9,8 +9,8 @@ module.exports = (function () {
 		"/javascripts/vendors/jshashes.js": "node_modules/jshashes/hashes.min.js",
 		"/javascripts/vendors/velocity.js": "node_modules/velocity-animate/velocity.js",
 		"/javascripts/vendors/ckeditor/": "node_modules/ckeditor4/",
-		"/javascripts/vendors/vue.js": "node_modules/vue/dist/vue.js",
-		"/javascripts/vendors/vue.router.js": "node_modules/vue-router/dist/vue-router.js",
+		"/javascripts/vendors/vue.js": "node_modules/vue/dist/vue.global.js",
+		"/javascripts/vendors/vue.router.js": "node_modules/vue-router/dist/vue-router.global.js",
 		"/views-models": {
 			"path": "views/",
 			"output": false,

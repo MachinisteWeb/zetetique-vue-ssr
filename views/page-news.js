@@ -71,7 +71,7 @@ module.exports = function (template, specific, mixin, options) {
 				var vm = this,
 					data = document.getElementsByClassName('page-news--content--news')[0];
 
-				vm.$set(vm.global, 'news', {});
+				vm.global.news = {};
 
 				if (data) {
 					this.global.news = JSON.parse(data.getAttribute('data-fetch-news'));

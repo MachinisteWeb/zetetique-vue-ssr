@@ -5,7 +5,7 @@ module.exports = function (template) {
 	return {
 		name: 'EditCkeditor',
 		props: {
-			value: {
+			modelValue: {
 				type: String,
 				required: true
 			},
@@ -66,17 +66,18 @@ module.exports = function (template) {
 			});
 			this.instance.on('change', () => {
 				var html = this.instance.getData();
-				if (html !== this.value) {
-					this.$emit('input', html);
+				if (html !== this.modelValue) {
+					this.$emit('update:modelValue', html);
 				}
 			});
 		},
+		emits: ['update:modelValue'],
 		beforeUpdate: function () {
-			if (this.value !== this.instance.getData()) {
-				this.instance.setData(this.value);
+			if (this.modelValue !== this.instance.getData()) {
+				this.instance.setData(this.modelValue);
 			}
 		},
-		beforeDestroy: function () {
+		beforeUnmount: function () {
 			if (this.instance) {
 				this.instance.focusManager.blur(true);
 				this.instance.removeAllListeners();

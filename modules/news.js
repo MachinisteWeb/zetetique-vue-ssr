@@ -2178,7 +2178,7 @@ module.exports = function () {
 			protocol: 'https',
 			url: 'https://fetchrss.com/rss/5c13a1698a93f87d2f8b45675c13a26c8a93f8b2368b4567.xml',
 			websiteUrl: 'https://www.facebook.com/CoupEspritCritique/',
-			image: 'https://www.coup-critique.com/media/images/more.jpg',
+			image: 'https://www.zetetique.wiki/media/images/more.jpg',
 			imageProtocol: 'https',
 			limit: 4,
 			targetEachDescription: function (node) {
@@ -2674,11 +2674,11 @@ module.exports = function () {
 		}
 	}
 
-	async.parallel([function (callback) {
+	async.parallel([/*function (callback) {
 		coupCritique(function (err, entries) {
 			callback(null, entries);
 		});
-	}, function (callback) {
+	}, */function (callback) {
 		hygieneMentale(function (err, entries) {
 			callback(null, entries);
 		});

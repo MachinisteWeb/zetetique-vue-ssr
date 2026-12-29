@@ -15,7 +15,7 @@ module.exports = function (template) {
 					json = vm.editorMeta.get();
 					for (var i in json) {
 						if (json.hasOwnProperty(i)) {
-							Vue.set(vm.meta, i, json[i]);
+							vm.meta[i] = json[i];
 						}
 					}
 					document.title = vm.meta.title;
@@ -37,7 +37,7 @@ module.exports = function (template) {
 					json = vm.editorBody.get();
 					for (var i in json) {
 						if (json.hasOwnProperty(i)) {
-							Vue.set(vm.body, i, json[i]);
+							vm.body[i] = json[i];
 						}
 					}
 				}

@@ -1,10 +1,11 @@
 /* jshint node: true, esversion: 6 */
 function setVueComponents(NA) {
 	var path = NA.modules.path,
-		Vue = NA.modules.Vue,
 		fs = NA.modules.fs,
 		components = NA.webconfig._components,
 		keys = Object.keys(components);
+
+	NA.modules.vueComponents = NA.modules.vueComponents || {};
 
 	keys.filter(function (name) {
 		return !components[name].clientOnly;
@@ -15,9 +16,18 @@ function setVueComponents(NA) {
 			delete require.cache[pathfile];
 		}
 
-		Vue.component(name, require(pathfile)(
+		NA.modules.vueComponents[name] = require(pathfile)(
 			fs.readFileSync(path.join(NA.serverPath, NA.webconfig.viewsRelativePath, components[name].view), 'utf-8')
-		));
+		);
+	});
+}
+
+function registerVueComponents(NA, app) {
+	var components = NA.modules.vueComponents || {},
+		keys = Object.keys(components);
+
+	keys.forEach(function (name) {
+		app.component(name, components[name]);
 	});
 }
 
@@ -126,7 +136,7 @@ exports.setModules = function () {
 
 	NA.modules.Vue = require('vue');
 	NA.modules.VueRouter = require('vue-router');
-	NA.modules.VueServerRenderer = require('vue-server-renderer');
+	NA.modules.VueServerRenderer = require('vue/server-renderer');
 
 	NA.modules.nodemailer = require('nodemailer');
 	NA.modules.redis = require('redis');
@@ -140,8 +150,6 @@ exports.setModules = function () {
 	NA.models.User = require('../models/connectors/user.js');
 	NA.models.Edit = require('../models/connectors/edit.js');
 	//NA.models.Chat = require('../models/connectors/chat.js');
-
-	NA.modules.Vue.use(NA.modules.VueRouter);
 
 	news();
 	setInterval(function () {
@@ -227,10 +235,6 @@ exports.changeDom = function (next, locals, request, response) {
 		fs = NA.modules.fs,
 		join = NA.modules.path.join,
 
-		renderer = VueServerRenderer.createRenderer({
-			template: locals.dom
-		}),
-
 		path = join(NA.serverPath, NA.webconfig.viewsRelativePath),
 		specific = locals.specific,
 		subModelPath = join(path, 'subviews'),
@@ -251,13 +255,17 @@ exports.changeDom = function (next, locals, request, response) {
 		next();
 	} else {
 		fs.readFile(view, 'utf-8',  function (error, template) {
-			var component = Vue.component(locals.routeKey.split('_')[0], require(model)(template, specific)),
+			var component = require(model)(template, specific),
+				parentRoute = (locals.routeParameters._parent) ? NA.webconfig.routes[locals.routeParameters._parent] : locals.routeParameters,
 				currentRoute = {
-					path: locals.routeParameters.url,
-					component: component,
-					props: ['common', 'global']
+					path: (locals.routeParameters._parent || locals.routeParameters._children) ? parentRoute.url : locals.routeParameters.url,
+					component: component
 				},
 				child;
+
+			if (!locals.routeParameters._parent && !locals.routeParameters._children) {
+				currentRoute.name = locals.routeKey.split('_')[0];
+			}
 
 			// If exist a first-level route component child
 			if (locals.routeParameters._parent || locals.routeParameters._children) {
@@ -279,13 +287,11 @@ exports.changeDom = function (next, locals, request, response) {
 					delete require.cache[join(subModelPath, child.view + '.js')];
 				}
 
-				// And we register them
+				// Align nested SSR routes with the client router so active links match.
 				currentRoute.children = [{
-					path: (locals.routeParameters._children) ? locals.routeParameters.url : '',
-					component: Vue.component(child.view,
-						require(join(subModelPath, child.view + '.js'))(fs.readFileSync(join(subModelPath, child.view + '.htm'), 'utf-8'))
-					),
-					props: ['common', 'global', 'specific']
+					path: (locals.routeParameters._children) ? '' : locals.routeParameters.url,
+					name: (child.key) ? child.key.split('_')[0] : (locals.routeParameters._parent ? locals.routeParameters._parent.split('_')[0] : locals.routeKey.split('_')[0]),
+					component: require(join(subModelPath, child.view + '.js'))(fs.readFileSync(join(subModelPath, child.view + '.htm'), 'utf-8'))
 				}];
 			}
 
@@ -293,7 +299,8 @@ exports.changeDom = function (next, locals, request, response) {
 			fs.readFile(appView, 'utf-8', function (error, template) {
 
 				// We create router with current route and subroute and pass some config.
-				var router = new VueRouter({
+				var router = VueRouter.createRouter({
+						history: VueRouter.createMemoryHistory(),
 						routes: [currentRoute]
 					}),
 					extra = locals.global || {},
@@ -305,21 +312,45 @@ exports.changeDom = function (next, locals, request, response) {
 						routes: NA.webconfig.routes,
 						languageCode: NA.webconfig.languageCode
 					},
+					rootOptions = require(appModel)(template, router, webconfig, common, specific, extra),
+					app = Vue.createSSRApp(rootOptions),
+					outlet = '<!--vue-ssr-outlet-->',
+					outletIndex = locals.dom.indexOf(outlet);
 
-					// We create the render.
-					stream = renderer.renderToStream(new Vue(require(appModel)(template, router, webconfig, common, specific, extra)), locals);
+				registerVueComponents(NA, app);
+				app.component(locals.routeKey.split('_')[0], component);
+				if (currentRoute.children) {
+					app.component(child.view, currentRoute.children[0].component);
+				}
+				app.use(router);
 
 				// We set the current (only) route to allows content to be rendered.
-				router.push(locals.routeParameters.url);
+				router.push(locals.routeParameters.url).then(function () {
+					return router.isReady();
+				}).then(function () {
+					var prefix = locals.dom.slice(0, outletIndex),
+						suffix = locals.dom.slice(outletIndex + outlet.length),
+						stream = VueServerRenderer.renderToNodeStream(app);
 
-				// We send data as soon as possible.
-				stream.on('data', function (chunk) {
-					response.write(chunk);
-				});
+					response.write(prefix);
 
-				// We inform client the response is ended.
-				stream.on('end', function () {
-					response.end();
+					// We send data as soon as possible.
+					stream.on('data', function (chunk) {
+						response.write(chunk);
+					});
+
+					// We inform client the response is ended.
+					stream.on('end', function () {
+						response.end(suffix);
+					});
+
+					stream.on('error', function (streamError) {
+						console.log(streamError);
+						response.end();
+					});
+				}).catch(function (routerError) {
+					console.log(routerError);
+					next();
 				});
 			});
 		});

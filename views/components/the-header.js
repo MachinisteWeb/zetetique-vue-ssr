@@ -20,9 +20,6 @@ module.exports = function (template) {
 			return {};
 		},
 		computed: {
-			isClient: function () {
-				return NA.isClient;
-			},
 			routeName: function () {
 				return this.global.webconfig.routeName || this.$route.name;
 			},

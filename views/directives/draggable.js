@@ -1,7 +1,7 @@
 /* jshint node: true */
 module.exports = function () {
 	return {
-		bind: function (el) {
+		mounted: function (el) {
 			var startX, startY, initialX, initialY;
 
 			function move(gesture) {

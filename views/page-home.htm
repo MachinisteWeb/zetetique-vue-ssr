@@ -46,9 +46,9 @@
 			<div class="page-home--overview"
 				:class="{ 'is-displayed': globalItemIndex === 1 }">
 				<div class="page-home--overview--image">
+					<div>
 					<transition-group
-						name="fade-in-out"
-						tag="div">
+						name="fade-in-out">
 						<div class="page-home--overview--image--item as-cafe"
 							v-show="resourcesItemIndex === 0"
 							key="cafe"
@@ -66,6 +66,7 @@
 							key="word"
 							:class="{ 'is-displayed': resourcesItemIndex === 3 }"></div>
 					</transition-group>
+					</div>
 				</div>
 				<div class="page-home--overview--content"
 					:class="{ 'is-overflow': globalItemIndex !== 1 }">
@@ -90,9 +91,9 @@
 					<div class="page-home--overview--main"
 						:style="(widthOverview) ? 'width:' + widthOverview : ''">
 						<div class="page-home--overview--main--inner">
+							<div>
 							<transition-group
-								name="fade-in-out"
-								tag="div">
+								name="fade-in-out">
 								<div class="page-home--overview--cafe"
 									key="cafe" v-show="resourcesItemIndex === 0"
 									:class="{ 'is-displayed': resourcesItemIndex === 0 }">
@@ -148,6 +149,7 @@
 										:global="global" />
 								</div>
 							</transition-group>
+							</div>
 						</div>
 					</div>
 					<div class="page-home--overview--footer"
@@ -165,9 +167,9 @@
 			<div class="page-home--projects"
 				:class="{ 'is-displayed': globalItemIndex === 2 }">
 				<div class="page-home--projects--image">
+					<div>
 					<transition-group
-						name="fade-in-out"
-						tag="div">
+						name="fade-in-out">
 						<div class="page-home--projects--image--item as-initiations"
 							v-show="projectsItemIndex === 0"
 							key="initiations"
@@ -185,6 +187,7 @@
 							key="credits"
 							:class="{ 'is-displayed': projectsItemIndex === 3 }"></div>
 					</transition-group>
+					</div>
 				</div>
 				<div class="page-home--projects--content"
 					:class="{ 'is-overflow': globalItemIndex !== 2 }">
@@ -209,9 +212,9 @@
 					<div class="page-home--projects--main"
 						:style="(widthProjects) ? 'width:' + widthProjects : ''">
 						<div class="page-home--projects--main--inner">
+							<div>
 							<transition-group
-								name="fade-in-out"
-								tag="div">
+								name="fade-in-out">
 								<div class="page-home--projects--item"
 									v-show="projectsItemIndex === 0"
 									key="project-1"
@@ -269,6 +272,7 @@
 										:global="global" />
 								</div>
 							</transition-group>
+							</div>
 						</div>
 					</div>
 					<div class="page-home--projects--footer"

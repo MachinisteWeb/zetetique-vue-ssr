@@ -65,7 +65,7 @@
 						<button class="login-form--cancel"
 							@click.prevent="doUnauthentication"
 							v-html="specific.cancel.label.content"></button>
-						<template slot="attrs">
+						<template #attrs>
 							<edit-attr
 								:label="'Logged: '" v-model="specific.button.label.content" :global="global" />
 							<edit-attr

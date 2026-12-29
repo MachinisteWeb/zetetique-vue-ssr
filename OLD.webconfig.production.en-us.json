@@ -6,7 +6,7 @@
 	"httpSecure": true,
 	"httpPort": 7777,
 	"urlPort": 443,
-	"urlHostname": "www.coup-critique.com",
+	"urlHostname": "www.zetetique.wiki",
 	"languageCode": "en-us",
 	"variation": "common.json",
 	"variationsRelativePath": "../data/zetetique/variations/",

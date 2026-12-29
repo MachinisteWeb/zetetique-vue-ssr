@@ -4,7 +4,7 @@ module.exports = function (template) {
 	return {
 		name: 'EditAttr',
 		props: {
-			value: {
+			modelValue: {
 				type: String,
 				required: true
 			},
@@ -38,10 +38,11 @@ module.exports = function (template) {
 				output: undefined
 			};
 		},
+		emits: ['update:modelValue'],
 		watch: {
 			output: function () {
 				Vue.nextTick(() => {
-					this.$emit('input', this.output);
+					this.$emit('update:modelValue', this.output);
 				});
 			}
 		},

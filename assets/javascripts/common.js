@@ -84,7 +84,9 @@ Promise.all([
 		routes = [],
 		mixin,
 		router,
+		vueApp,
 		vm,
+		componentDefs = {},
 		historyRouterLink = function (e) {
 			var url;
 
@@ -101,11 +103,71 @@ Promise.all([
 		};
 
 	files.names.forEach(function (name, i) {
-		Vue.component(name, eval(files.models[i])(files.views[i]));
+		componentDefs[name] = eval(files.models[i])(files.views[i]);
 		if (files.modules[i]) {
 			modules[name] = eval(files.modules[i])();
 		}
 	});
+
+	// Vue Router 5 ignore les gardes déclarées uniquement dans un mixin.
+	function applyRouteMixin(component, routeMixin) {
+		var guards = ['beforeRouteEnter', 'beforeRouteUpdate', 'beforeRouteLeave'];
+
+		if (!routeMixin) {
+			return component;
+		}
+
+		component.mixins = [routeMixin];
+
+		guards.forEach(function (guard) {
+			var mixinGuard = routeMixin[guard],
+				componentGuard = component[guard];
+
+			if (!mixinGuard) {
+				return;
+			}
+
+			if (!componentGuard) {
+				component[guard] = mixinGuard;
+				return;
+			}
+
+			component[guard] = function (to, from) {
+				var vmGuard = this;
+
+				function isAbortOrRedirect(value) {
+					return value === false || value instanceof Error || (value && typeof value === 'object');
+				}
+
+				return Promise.resolve(mixinGuard.call(vmGuard, to, from)).then(function (mixinResult) {
+					if (isAbortOrRedirect(mixinResult)) {
+						return mixinResult;
+					}
+
+					return Promise.resolve(componentGuard.call(vmGuard, to, from)).then(function (componentResult) {
+						if (typeof mixinResult === 'function' || typeof componentResult === 'function') {
+							return function (instance) {
+								if (typeof mixinResult === 'function') {
+									mixinResult(instance);
+								}
+								if (typeof componentResult === 'function') {
+									componentResult(instance);
+								}
+							};
+						}
+
+						if (componentResult !== undefined) {
+							return componentResult;
+						}
+
+						return mixinResult;
+					});
+				});
+			};
+		});
+
+		return component;
+	}
 
 	// Prepare the behavior sharing by all Route components.
 	mixin = function (unactive) {
@@ -142,8 +204,8 @@ Promise.all([
 					deep: true
 				}
 			},
-			beforeRouteEnter: function (to, from, next) {
-				next(function (vmComponent) {
+			beforeRouteEnter: function (to) {
+				return function (vmComponent) {
 					app.module.setHistoryLink(historyRouterLink);
 
 					if (unactive) {
@@ -153,16 +215,15 @@ Promise.all([
 					}
 
 					vm.global.isWaiting = false;
-				});
+				};
 			},
 			mounted: function () {
 				this.$emit('specific', this.specific);
 			},
-			beforeRouteLeave: function (to, from, next) {
+			beforeRouteLeave: function () {
 				vm.global.isWaiting = true;
 				popupCookieConsent.setStatus(window.cookieconsent.status.allow);
 				popupCookieConsent.close();
-				next();
 			}
 		};
 	};
@@ -216,14 +277,14 @@ Promise.all([
 
 		// ...by adding a route
 		route.name = name;
-		route.path = webconfig.routes[key].url;
+		route.path = (webconfig.routes[key].url === '/*') ? '/:pathMatch(.*)*' : webconfig.routes[key].url;
 		route.meta = { first: (function (i) {
 			return i;
 		})(i) };
 
 		// ...by precise a component
-		route.component = function (resolve) {
-			Promise.all([
+		route.component = function () {
+			return Promise.all([
 				xhr('views-models/' + view + '.js'),
 				xhr('variations/' + variation),
 				xhr('views-models/' + view + '.htm')
@@ -235,14 +296,14 @@ Promise.all([
 					dirty: false
 				};
 
-				resolve(eval(model)(template, specific, mixin(!webconfig.routes[key]._children), options));
+				return applyRouteMixin(
+					eval(model)(template, specific, mixin(!webconfig.routes[key]._children), options),
+					mixin(!webconfig.routes[key]._children)
+				);
 			});
 		};
 
 		// console.log(route)
-
-		// ...and pass some props
-		route.props = ['common', 'global'];
 
 		// ...and pass all first-level children components
 		if (_children) {
@@ -259,19 +320,17 @@ Promise.all([
 						})(i, j)
 					};
 
-				route.props = ['common', 'global', 'specific'];
-
-				subroute.component = function (resolve) {
+				subroute.component = function () {
 					var name = child.view;
 
-					Promise.all([
+					return Promise.all([
 						xhr('views-models/subviews/' + name + '.js'),
 						xhr('views-models/subviews/' + name + '.htm')
 					]).then(function (files) {
 						model = files[0];
 						template = files[1];
 
-						resolve(eval(model)(template, mixin(true)));
+						return applyRouteMixin(eval(model)(template, mixin(true)), mixin(true));
 					});
 				};
 
@@ -286,10 +345,8 @@ Promise.all([
 		routes.push(route);
 	});
 
-	router = new VueRouter({
-		mode: 'history',
-		fallback: false,
-		base: '/',
+	router = VueRouter.createRouter({
+		history: VueRouter.createWebHistory('/'),
 		routes: routes
 	});
 
@@ -299,10 +356,18 @@ Promise.all([
 		router.push({ path: e.target.getAttribute('href') });
 	});
 
-	vm = new Vue(app.model(app.view, router, webconfig, common, { body: {} }, {}));
+	vueApp = Vue.createSSRApp(app.model(app.view, router, webconfig, common, { body: {} }, {}));
+	// Vue prod ignore les commentaires HTML ; le SSR les conserve dans le HTML.
+	vueApp.config.compilerOptions.comments = true;
 
-	router.onReady(function () {
-		vm.$mount('.layout');
+	Object.keys(componentDefs).forEach(function (name) {
+		vueApp.component(name, componentDefs[name]);
+	});
+
+	vueApp.use(router);
+
+	router.isReady().then(function () {
+		vm = vueApp.mount('#app');
 		vm.global.isClient = true;
 
 		app.module.setTracking();

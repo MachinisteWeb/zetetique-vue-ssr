@@ -27,9 +27,8 @@
 				<li v-for="(link, index) in common.navigation.main.links">
 					<edit-wrapper-attr :global="global">
 						<router-link
-							:to="link.href"
-							v-html="link.content" />
-						<template slot="attrs">
+							:to="link.href">{{ link.content }}</router-link>
+						<template #attrs>
 							<edit-attr
 								v-model="common.navigation.main.links[index].content"
 								:label="'Content: '"
@@ -72,9 +71,8 @@
 			<edit-wrapper-attr
 				:global="global">
 				<router-link
-					:to="common.navigation.main.extras[0].href"
-					v-html="common.navigation.main.extras[0].content" />
-				<template slot="attrs">
+					:to="common.navigation.main.extras[0].href">{{ common.navigation.main.extras[0].content }}</router-link>
+				<template #attrs>
 					<edit-attr
 						v-model="common.navigation.main.extras[0].content"
 						:label="'Content: '"
@@ -90,9 +88,8 @@
 			<edit-wrapper-attr
 				:global="global">
 				<router-link
-					:to="common.navigation.main.extras[1].href"
-					v-html="common.navigation.main.extras[1].content" />
-				<template slot="attrs">
+					:to="common.navigation.main.extras[1].href">{{ common.navigation.main.extras[1].content }}</router-link>
+				<template #attrs>
 					<edit-attr
 						v-model="common.navigation.main.extras[1].content"
 						:label="'Content: '"

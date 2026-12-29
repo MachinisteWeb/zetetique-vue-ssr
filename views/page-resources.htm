@@ -3,12 +3,12 @@
 		<nav>
 			<edit-wrapper-attr :global="global">
 				<router-link
-					:to="goTo(specific.overview.name)" exact>
+					:to="goTo(specific.overview.name)">
 						<edit-inline
 							v-model="specific.overview.title"
 							:global="global" />
 					</router-link>
-				<template slot="attrs">
+				<template #attrs>
 					<edit-attr
 						v-model="specific.overview.name"
 						:label="'Name: '"
@@ -20,23 +20,26 @@
 					:class="{ 'is-selected': $route.name === breadcrumb[index] }"
 					@click="goTo(breadcrumb[index])">
 					<router-link
-						:to="goTo(breadcrumb[index])" exact><edit-inline
+						:to="goTo(breadcrumb[index])"><edit-inline
 							v-model="specific.overview.main[index].title"
 							:global="global" /></router-link>
 				</li>
 			</ul>
 		</nav>
 	</div>
-	<transition :name="global.routerTransition">
-		<router-view
-			key="router"
-			ref="router"
-			:common="common"
-			:global="global"
-			:specific="specific"
-			:meta="meta"
-			:route-name="global.webconfig.routeName || $route.name"></router-view>
-	</transition>
+	<router-view v-slot="{ Component }">
+		<transition :name="global.routerTransition">
+			<component
+				:is="Component"
+				key="router"
+				ref="router"
+				:common="common"
+				:global="global"
+				:specific="specific"
+				:meta="meta"
+				:route-name="global.webconfig.routeName || $route.name"></component>
+		</transition>
+	</router-view>
 	<edit-global
 		v-if="global.isClient && global.me.id"
 		ref="edit"

@@ -11,11 +11,11 @@
 			"javascripts/vendors/imagesloaded.min.js",
 			"javascripts/vendors/masonry.min.js",
 			"../node_modules/velocity-animate/velocity.min.js",
-			"../node_modules/ckeditor4/ckeditor.js",
+			"javascripts/vendors/ckeditor.js",
 			"../node_modules/socket.io/client-dist/socket.io.js",
 			"node-atlas/socket.io.js",
-			"../node_modules/vue/dist/vue.min.js",
-			"../node_modules/vue-router/dist/vue-router.min.js",
+			"../node_modules/vue/dist/vue.global.prod.js",
+			"../node_modules/vue-router/dist/vue-router.global.prod.js",
 			"javascripts/common.js"
 		]
 	},

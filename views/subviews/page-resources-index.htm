@@ -23,13 +23,11 @@
 	</div>
 	<div class="page-resources--information" v-if="specific.overview.main[0].key === 'cafe'">
 		<ul class="page-resources--information--contacts">
-			<template>			
-				<li v-for="(contact, index) in common.navigation.information.contacts">
-					<edit-inline
-						v-model="common.navigation.information.contacts[index]"
-						:global="global" />
-				</li>
-			</template>
+			<li v-for="(contact, index) in common.navigation.information.contacts">
+				<edit-inline
+					v-model="common.navigation.information.contacts[index]"
+					:global="global" />
+			</li>
 		</ul>
 	</div>
 </div>

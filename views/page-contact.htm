@@ -64,7 +64,7 @@
 														v-html="specific.button.label.content"
 														@click.prevent="sendMessage"></button>
 												</label>
-												<template slot="attrs">
+												<template #attrs>
 													<edit-attr
 														v-model="specific.email.label.placeholder"
 														:label="'Email: '"

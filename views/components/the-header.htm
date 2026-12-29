@@ -17,9 +17,9 @@
 		</span>
 	</div>
 	<div class="the-header--location">
-		<span class="the-header--location--rotate" v-if="isClient">
+		<span class="the-header--location--rotate" v-if="global.isClient">
 			<router-link
-				:to="{ name: name }" @click.native.stop>{{ specific.title }}</router-link>
+				:to="{ name: name }" @click.stop>{{ specific.title }}</router-link>
 		</span>
 		<span class="the-header--location--rotate" v-else>
 		</span>

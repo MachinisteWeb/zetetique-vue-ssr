@@ -1,14 +1,17 @@
 <div class="layout"
 	:class="{ 'as-loaded-page': global.isClient && !global.isWaiting, 'as-invisible-menu': $route.name === 'card' }">
 	<div class="main-content">
-		<transition :name="global.routerTransition">
-			<router-view
-				ref="router"
-				key="router"
-				:common="common"
-				:global="global"
-				@specific="value => { specific = value }"></router-view>
-		</transition>
+		<router-view v-slot="{ Component }">
+			<transition :name="global.routerTransition">
+				<component
+					:is="Component"
+					ref="router"
+					key="router"
+					:common="common"
+					:global="global"
+					@specific="value => { specific = value }"></component>
+			</transition>
+		</router-view>
 	</div>
 	<the-navigation
 		ref="navigation"

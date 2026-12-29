@@ -1,7 +1,8 @@
-<transition-group
-	name="anim-height"
-	tag="div"
-	@enter="enter"
-	@leave="leave">
-	<slot />
-</transition-group>
+<div>
+	<transition-group
+		name="anim-height"
+		@enter="enter"
+		@leave="leave">
+		<slot />
+	</transition-group>
+</div>

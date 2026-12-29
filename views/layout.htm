@@ -51,7 +51,7 @@
 		data-cookie-dismiss='<?= common.body.cookies.dismiss ?>'
 		data-cookie-message='<?= common.body.cookies.message ?>'
 		data-url-root-path='<?= urlRootPath ?>'>
-		<!--vue-ssr-outlet-->
+		<div id="app"><!--vue-ssr-outlet--></div>
 		<? if (webconfig._min) { ?>
 		<script src="javascripts/common.<?= webconfig.version ?>.min.js"></script>
 		<? } else { ?>

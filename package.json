@@ -1,10 +1,11 @@
 {
   "name": "coup-critique-website",
-  "version": "0.30.0",
+  "version": "1.0.2",
   "description": "Site web de la pensée critique",
   "main": "server.js",
   "scripts": {
-    "start": "node www.zetetique.wiki.na"
+    "start": "node server.na",
+    "prod": "node www.zetetique.wiki.na"
   },
   "repository": {
     "type": "git",
@@ -33,23 +34,22 @@
     "ckeditor4": "4.25.2",
     "connect-redis": "^6.0.0",
     "jquery": "^3.6.0",
-    "jshashes": "1.0.x",
-    "node-atlas": "file:../node-atlas/node-atlas-3.0.0-beta.5.tgz",
+    "jshashes": "^1.0.7",
+    "node-atlas": "3.0.0",
     "nodemailer": "10.6.1",
     "redis": "^3.1.2",
     "socket.io": "4.8.4",
     "underscore": "^1.13.1",
     "velocity-animate": "1.5.x",
-    "vue": "^2.6.14",
-    "vue-router": "2.7.x",
-    "vue-server-renderer": "^2.6.14"
+    "vue": "3.5.48",
+    "vue-router": "5.7.7"
   },
   "overrides": {
     "stylus": {
-      "glob": "14.0.6"
-    },
-    "vue-server-renderer": {
-      "serialize-javascript": "7.1.4"
+      "glob": {
+        ".": "14.0.8",
+        "minimatch": "11.0.11"
+      }
     }
   },
   "files": [
@@ -75,5 +75,6 @@
   "homepage": "https://github.com/MachinisteWeb/zetetique-vue-ssr#readme",
   "engines": {
     "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
-  }
+  },
+  "readmeFilename": "README.md"
 }

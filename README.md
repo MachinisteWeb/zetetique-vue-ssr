@@ -1,84 +1,177 @@
-# Coup Critique Code Source
+# Coup Critique #
 
-Code source du site Coup Critique en Vue + Vue Router + Vue Server Renderer + NodeAtlas (JavaScript / Node.js).
+Version : 1.0.2
 
-[Node.js]: https://nodejs.org/en/ "Node.js"
-[NodeAtlas]: https://node-atlas.js.org/ "NodeAtlas"
-[npm]: https://www.npmjs.com/ "Node Package Manager"
-[Git]: https://git-scm.com/ "Git"
+NodeAtlas : 3.0.0
 
-
+**For an international version of this README.md, [see below](#international-version).**
 
 
 
 ## Avant-propos ##
 
-Ce dépôt contient le code source (sans les données) permettant de mettre en ligne le site web de Coup Critique. Celui-ci fonctionne avec [NodeAtlas] qui est un module [npm] tournant sous [Node.js].
+Ce dépôt contient le code source du site Coup Critique, sans les données. Le site est une application Vue avec rendu côté serveur, développée avec [NodeAtlas](https://node-atlas.js.org/).
 
-Il peut servir d'inspiration pour créer d'autres sites.
+Il peut vous servir d'inspiration pour créer vos propres sites !
 
-
-
-
-
-## Règle de développement ##
-
-### Flot ###
-
-Quand vous aurez récupéré le dépôt sur votre machine, [respectez ce flot pour le versionnement](https://blog.lesieur.name/comprendre-et-utiliser-git-avec-vos-projets/).
-
-### Conventions ###
-
-Quand vous devrez ajouter, modifier ou supprimer du code, [respectez ces conventions](https://blog.lesieur.name/conventions-html-css-js-et-architecture-front-end/).
+Pour mieux comprendre l'architecture JavaScript du site, [vous pouvez lire cet article](https://blog.lesieur.name/structurer-le-javascript-de-son-site-avec-ou-sans-framework/).
 
 
 
+## Lancer le site en local ##
 
+Redis doit être installé et démarré sur la machine.
 
-## Environnement de développement ##
+Les données du site doivent être présentes dans le dossier `../data/zetetique/`, à côté de ce dépôt. Ce dossier contient notamment les variations, les actualités, les comptes membres et `smtp.json`.
 
-### Installation ###
-
-Pour modifier le site avec un rendu en temps réel, il vous faudra installer [Node.js] sur votre poste de développement ainsi que [Git] :
-
-- [Télécharger Node.js](https://nodejs.org/en/download/)
-- [Télécharger Git](https://git-scm.com/downloads)
-
-puis récupérer le dépôt en local sur votre machine :
+Installez ensuite les dépendances du projet. NodeAtlas 3.0.0 est déclaré dans `package.json` :
 
 ```bash
-$ cd </path/to/workspace/>
-$ git clone https://github.com/MachinisteWeb/zetetique-vue-ssr.git
+npm install
 ```
 
-puis initialisez la branche de développement :
+Puis lancez le serveur de développement :
 
 ```bash
-git checkout develop
+npm start
 ```
 
-puis installer [NodeAtlas] :
+Cette commande exécute `server.na`, qui démarre NodeAtlas avec `webconfig.json`.
+
+Le site est accessible à l'adresse suivante :
+
+- *http://localhost:7776/*
+
+NodeAtlas 3.0.0 nécessite Node.js `^20.19.0`, `^22.13.0` ou `>= 24`.
+
+
+
+## Mêmes fichiers, configuration différente ##
+
+Vous pouvez lancer ce projet avec un autre fichier de configuration.
+
+`webconfig.production.json` est déjà présent dans le dépôt. Il active le cache, HTTPS et les fichiers minifiés, pour le nom d'hôte `www.zetetique.wiki`.
+
+Depuis la racine du dépôt :
 
 ```bash
-$ cd zetetique-vue-ssr
-$ npm install -g node-atlas
+npm run prod
 ```
 
-et les autres module [npm] dont dépend le projet dans le dossier projet :
+Cette commande exécute `www.zetetique.wiki.na`, qui démarre NodeAtlas avec `webconfig.production.json`.
 
-```
-$ npm install
-```
+La connexion se fait sur la page `/espace-membres/` :
 
-puis lancez le site avec la commande :
+- *http://localhost:7776/espace-membres/*
+
+Les comptes sont définis dans `../data/zetetique/data/users.json`. Le mot de passe y est stocké sous forme d'empreinte SHA-1.
+
+Générez l'empreinte SHA-1 de votre mot de passe avec :
 
 ```bash
-$ node www.zetetique.local.na
+node sha1-generator.js "votre mot de passe"
 ```
 
-Le site sera accessible à l'adresse suivante :
+Copiez la valeur affichée dans le champ `password` du compte concerné.
 
-- *https://www.zetetique.local/*
+Vous pouvez aussi viser un autre webconfig, par exemple `webconfig.production.json` :
 
-Note : il vous faudra ajouter à votre liste de host que l'adresse https://www.zetetique.local/ pointe en fait sur localhost:7776.
-Note 2 : le plus simple est de faire un proxy avec un serveur Apache.
+```bash
+npx node-atlas --webconfig webconfig.production.json
+```
+
+
+
+## Exemple en ligne ##
+
+Vous pouvez voir ce dépôt en fonctionnement à l'adresse : [https://www.zetetique.wiki/](https://www.zetetique.wiki/).
+
+
+
+-----
+
+
+
+## International Version ##
+
+Version: 1.0.2
+
+NodeAtlas: 3.0.0
+
+### Overview ###
+
+This repository contains the source code of the Coup Critique website, without the data. The website is a Vue application with server-side rendering, developed with [NodeAtlas](https://node-atlas.js.org/english/).
+
+You can use it as inspiration to create your own websites!
+
+To better understand the JavaScript architecture of the website, [you can read this article](https://blog.lesieur.name/structurer-le-javascript-de-son-site-avec-ou-sans-framework/).
+
+
+
+### Run the website locally ###
+
+Redis must be installed and running on the machine.
+
+The website data must be present in the `../data/zetetique/` directory, next to this repository. This directory contains, among other things, the variations, the news, the member accounts, and `smtp.json`.
+
+Then install the project dependencies. NodeAtlas 3.0.0 is declared in `package.json`:
+
+```bash
+npm install
+```
+
+Then start the development server:
+
+```bash
+npm start
+```
+
+This command runs `server.na`, which starts NodeAtlas with `webconfig.json`.
+
+The website is available at the following address:
+
+- *http://localhost:7776/*
+
+NodeAtlas 3.0.0 requires Node.js `^20.19.0`, `^22.13.0`, or `>= 24`.
+
+
+
+### Same files, different configuration ###
+
+You can start this project with another configuration file.
+
+`webconfig.production.json` is already present in the repository. It enables cache, HTTPS, and minified files, for the hostname `www.zetetique.wiki`.
+
+From the repository root:
+
+```bash
+npm run prod
+```
+
+This command runs `www.zetetique.wiki.na`, which starts NodeAtlas with `webconfig.production.json`.
+
+Sign-in is on the `/espace-membres/` page:
+
+- *http://localhost:7776/espace-membres/*
+
+Accounts are defined in `../data/zetetique/data/users.json`. The password is stored there as a SHA-1 fingerprint.
+
+Generate the SHA-1 fingerprint of your password with:
+
+```bash
+node sha1-generator.js "your password"
+```
+
+Copy the printed value into the `password` field of the relevant account.
+
+You can also target another webconfig, for example `webconfig.production.json`:
+
+```bash
+npx node-atlas --webconfig webconfig.production.json
+```
+
+
+
+### Online example ###
+
+You can see this repository running at: [https://www.zetetique.wiki/](https://www.zetetique.wiki/).

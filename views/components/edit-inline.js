@@ -4,7 +4,7 @@ module.exports = function (template) {
 	return {
 		name: 'EditInline',
 		props: {
-			value: {
+			modelValue: {
 				type: String,
 				required: true
 			},
@@ -39,10 +39,11 @@ module.exports = function (template) {
 				output: undefined
 			};
 		},
+		emits: ['update:modelValue'],
 		watch: {
 			output: function () {
 				Vue.nextTick(() => {
-					this.$emit('input', this.output);
+					this.$emit('update:modelValue', this.output);
 				});
 			}
 		},

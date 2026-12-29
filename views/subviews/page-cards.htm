@@ -36,7 +36,7 @@
 									<edit-wrapper-attr :global="global">
 										<router-link class="button"
 											:to="'../..' + path + card.slug + '/'">{{ specific.cardMain }}</router-link>
-										<template slot="attrs">
+										<template #attrs>
 											<edit-attr
 												v-model="specific.cardMain"
 												:label="'Content: '"
@@ -59,7 +59,7 @@
 										<a :href="card.facebook" target="_blank">
 											{{ specific.cardFacebook }}
 										</a></span>
-										<template slot="attrs">
+										<template #attrs>
 											<edit-attr
 												v-model="specific.cardText"
 												:label="'Text: '"

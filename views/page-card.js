@@ -63,15 +63,18 @@ module.exports = function (template, specific, mixin, options) {
 		beforeMount: function () {
 			this.getCard();
 		},
-		beforeRouteEnter: function (to, from, next) {
-			next(function (vm) {
-				vm.displayIframe();
-			});
+		mounted: function () {
+			if (this.global.card && this.global.card.html) {
+				this.global.card.html = this.transformAccent(this.global.card.html);
+			}
 		},
-		beforeRouteUpdate: function (to, from, next) {
-			next(function (vm) {
+		beforeRouteEnter: function () {
+			return function (vm) {
 				vm.displayIframe();
-			});
+			};
+		},
+		beforeRouteUpdate: function () {
+			this.displayIframe();
 		},
 		methods: {
 			displayIframe: function () {
@@ -103,17 +106,16 @@ module.exports = function (template, specific, mixin, options) {
 			},
 			getCard: function () {
 				var vm = this,
-					data = document.getElementsByClassName('page-card--iframe')[0];
+					data = document.getElementsByClassName('page-card--iframe')[0],
+					payload = data && data.getAttribute('data-fetch-card');
 
-				vm.$set(vm.global, 'card', {});
-
-				if (data) {
-					this.global.card = JSON.parse(data.getAttribute('data-fetch-card'));
-					this.global.card.html = this.transformAccent(this.global.card.html);
+				if (payload) {
+					this.global.card = JSON.parse(payload);
 				} else {
+					vm.global.card = {};
 					NA.socket.emit('page-card--iframe', this.slug, this.path);
-					NA.socket.once('page-card--iframe', function (data) {
-						vm.global.card = data;
+					NA.socket.once('page-card--iframe', function (card) {
+						vm.global.card = card;
 						vm.global.card.html = vm.transformAccent(vm.global.card.html);
 					});
 				}

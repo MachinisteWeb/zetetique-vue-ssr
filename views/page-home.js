@@ -87,7 +87,7 @@ module.exports = function (template, specific, mixin, options) {
 
 			vm.setGoToNextStep();
 		},
-		destroyed: function () {
+		unmounted: function () {
 			var vm = this;
 
 			window.removeEventListener('hashchange', vm.hashchange);

@@ -91,7 +91,7 @@ exports.setSockets = function () {
 						if (!session.isStarted) {
 
 							if (!session.user) {
-								emailManager.sendEmail("contact@coup-critique.com",
+								emailManager.sendEmail("bruno.lesieur@gmail.com",
 									emailEnter.subject.replace(/%channel%/g, currentChannel.substring(0, 8)),
 									emailEnter.content.replace(/%channel%/g, currentChannel.substring(0, 8)).replace(/%url%/g, url));
 							}
@@ -179,7 +179,7 @@ exports.setSockets = function () {
 
 					if (channel && !session.user) {
 						Chat.listData.call(NA, channel.name, function (logs) {
-							sendEmail.sendEmail("contact@coup-critique.com",
+							sendEmail.sendEmail("bruno.lesieur@gmail.com",
 								emailLeave.subject.replace(/%channel%/g, channel.name.substring(0, 8)),
 								emailLeave.content.replace(/%channel%/g, channel.name.substring(0, 8)).replace(/%logs%/g, logs));
 						});
