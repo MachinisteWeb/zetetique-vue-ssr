@@ -1,8 +1,8 @@
 # Coup Critique #
 
-Version : 1.0.2
+Version : 1.0.3
 
-NodeAtlas : 3.0.0
+NodeAtlas : 3.0.2
 
 **For an international version of this README.md, [see below](#international-version).**
 
@@ -24,7 +24,7 @@ Redis doit être installé et démarré sur la machine.
 
 Les données du site doivent être présentes dans le dossier `../data/zetetique/`, à côté de ce dépôt. Ce dossier contient notamment les variations, les actualités, les comptes membres et `smtp.json`.
 
-Installez ensuite les dépendances du projet. NodeAtlas 3.0.0 est déclaré dans `package.json` :
+Installez ensuite les dépendances du projet. NodeAtlas 3.0.2 est déclaré dans `package.json` :
 
 ```bash
 npm install
@@ -42,7 +42,7 @@ Le site est accessible à l'adresse suivante :
 
 - *http://localhost:7776/*
 
-NodeAtlas 3.0.0 nécessite Node.js `^20.19.0`, `^22.13.0` ou `>= 24`.
+NodeAtlas 3.0.2 nécessite Node.js `^20.19.0`, `^22.13.0` ou `>= 24`.
 
 
 
@@ -94,9 +94,9 @@ Vous pouvez voir ce dépôt en fonctionnement à l'adresse : [https://www.zeteti
 
 ## International Version ##
 
-Version: 1.0.2
+Version: 1.0.3
 
-NodeAtlas: 3.0.0
+NodeAtlas: 3.0.2
 
 ### Overview ###
 
@@ -114,7 +114,7 @@ Redis must be installed and running on the machine.
 
 The website data must be present in the `../data/zetetique/` directory, next to this repository. This directory contains, among other things, the variations, the news, the member accounts, and `smtp.json`.
 
-Then install the project dependencies. NodeAtlas 3.0.0 is declared in `package.json`:
+Then install the project dependencies. NodeAtlas 3.0.2 is declared in `package.json`:
 
 ```bash
 npm install
@@ -132,7 +132,7 @@ The website is available at the following address:
 
 - *http://localhost:7776/*
 
-NodeAtlas 3.0.0 requires Node.js `^20.19.0`, `^22.13.0`, or `>= 24`.
+NodeAtlas 3.0.2 requires Node.js `^20.19.0`, `^22.13.0`, or `>= 24`.
 
 
 
